@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VizproTV | Sua marca, sempre visível — Mídia Indoor em Araxá, MG</title>
+  <meta name="description" content="VizproTV — Sua marca, sempre visível. Solução regional de mídia indoor em 7 pontos de exibição e produção de vídeos de marketing em Araxá, Minas Gerais." />
+  <meta name="keywords" content="VizproTV, mídia indoor Araxá, publicidade em telas, produção de vídeos Araxá, comunicação visual Minas Gerais, Sua marca sempre visível" />
+  <meta name="author" content="VizproTV" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VizproTV | Sua marca, sempre visível" />
+  <meta property="og:description" content="Conectamos empresas ao público por meio de mídia indoor e produção de conteúdo audiovisual em Araxá, Minas Gerais." />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brandNavyDeep: '#06162B',
+            brandNavy: '#0A2547',
+            brandCobalt: '#113D73',
+            brandCobaltLight: '#174E8F',
+            brandSky: '#49B3F2',
+            brandSkyGlow: '#8CD3FA',
+            offWhite: '#F4F8FC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --navy-deep: #06162B;
+      --navy-base: #0A2547;
+      --cobalt-corp: #113D73;
+      --cobalt-mid: #174E8F;
+      --sky-beam: #49B3F2;
+      --sky-glow: #8CD3FA;
+      --pure-white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--navy-deep);
+      color: var(--pure-white);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Grade arquitetônica sutil inspirada na geometria da marca */
+    .bg-vizpro-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(73, 179, 242, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(73, 179, 242, 0.045) 1px, transparent 1px);
+    }
+
+    /* Feixe de projeção de luz radial inspirado no logotipo oficial da VizproTV */
+    .bg-projection-beam {
+      background-image:
+        radial-gradient(ellipse 65% 50% at 50% -8%, rgba(140, 211, 250, 0.20) 0%, rgba(73, 179, 242, 0.08) 42%, transparent 75%),
+        linear-gradient(180deg, #0A2547 0%, #06162B 100%);
+    }
+
+    .bg-projection-cone {
+      background: conic-gradient(from 152deg at 50% 0%, transparent 0deg, rgba(140, 211, 250, 0.14) 24deg, rgba(73, 179, 242, 0.22) 28deg, rgba(140, 211, 250, 0.14) 32deg, transparent 56deg);
+    }
+
+    /* Animações discretas de entrada via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Transição suave para a tela demonstrativa no Hero */
+    .screen-fade {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Barra de progresso da exibição demonstrativa */
+    @keyframes screenProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .animate-screen-progress {
+      animation: screenProgress 6s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .animate-screen-progress {
+        animation: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandSky selection:text-brandNavyDeep">
+
+  <!-- =====================================================================
+       HEADER FIXO / NAVEGAÇÃO PRINCIPAL
+       ===================================================================== -->
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-brandNavyDeep/92 backdrop-blur-md border-b border-brandSky/15 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Para substituir pelo arquivo PNG/SVG oficial no servidor, basta trocar o atributo src abaixo -->
+        <a href="#inicio" class="inline-flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-brandSky rounded-full py-1" aria-label="VizproTV — Sua marca, sempre visível">
+          <div class="relative flex items-center h-14 sm:h-16 aspect-square">
+            <img
+              src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'%3E%3Cdefs%3E%3CradialGradient id='bgGrad' cx='45%25' cy='25%25' r='78%25'%3E%3Cstop offset='0%25' stop-color='%23165499'/%3E%3Cstop offset='58%25' stop-color='%230C3366'/%3E%3Cstop offset='100%25' stop-color='%23061D3D'/%3E%3C/radialGradient%3E%3ClinearGradient id='wideBeam' x1='0.5' y1='0' x2='0.5' y2='1'%3E%3Cstop offset='0%25' stop-color='%238CD3FA' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%2349B3F2' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3ClinearGradient id='centerBeam' x1='0.5' y1='0' x2='0.5' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.55'/%3E%3Cstop offset='65%25' stop-color='%23BCE6FD' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%236EC4F8' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3ClinearGradient id='frameGrad' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B8E5FE'/%3E%3Cstop offset='50%25' stop-color='%235EBDF7'/%3E%3Cstop offset='100%25' stop-color='%233CA5EC'/%3E%3C/linearGradient%3E%3CclipPath id='circleClip'%3E%3Ccircle cx='200' cy='200' r='198'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23circleClip)'%3E%3Ccircle cx='200' cy='200' r='200' fill='url(%23bgGrad)'/%3E%3Cpolygon points='45,0 355,0 238,162 162,162' fill='url(%23wideBeam)'/%3E%3Cpolygon points='142,0 258,0 226,162 174,162' fill='url(%23centerBeam)'/%3E%3Crect x='158' y='132' width='84' height='84' rx='16' fill='url(%23frameGrad)'/%3E%3Crect x='172' y='146' width='56' height='56' rx='9' fill='%230B3263'/%3E%3Cpolygon points='172,146 228,146 200,174' fill='%2378C9F9' opacity='0.88'/%3E%3Crect x='179' y='153' width='42' height='42' rx='6' fill='none' stroke='%2359B9F5' stroke-width='2.5' opacity='0.65'/%3E%3Ctext x='200' y='262' text-anchor='middle' fill='%23FFFFFF' font-family='Plus Jakarta Sans, Inter, Arial, sans-serif' font-weight='800' font-size='44' letter-spacing='-0.8'%3EVizproTV%3C/text%3E%3Ctext x='200' y='289' text-anchor='middle' fill='%23F1F8FE' font-family='Inter, Arial, sans-serif' font-weight='500' font-size='15.5' letter-spacing='0.1'%3ESua marca, sempre vis%C3%ADvel%3C/text%3E%3C/g%3E%3C/svg%3E"
+              alt="VizproTV — Sua marca, sempre visível"
+              class="h-full w-full object-contain"
+            />
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+          <a href="#inicio" class="nav-link text-sm font-medium text-slate-200 hover:text-brandSkyGlow transition-colors py-2">Início</a>
+          <a href="#sobre" class="nav-link text-sm font-medium text-slate-200 hover:text-brandSkyGlow transition-colors py-2">Sobre</a>
+          <a href="#midia-indoor" class="nav-link text-sm font-medium text-slate-200 hover:text-brandSkyGlow transition-colors py-2">Mídia Indoor</a>
+          <a href="#videos" class="nav-link text-sm font-medium text-slate-200 hover:text-brandSkyGlow transition-colors py-2">Vídeos</a>
+          <a href="#parceiros" class="nav-link text-sm font-medium text-slate-200 hover:text-brandSkyGlow transition-colors py-2">Parceiros</a>
+          <a href="#contato" class="nav-link text-sm font-medium text-slate-200 hover:text-brandSkyGlow transition-colors py-2">Contato</a>
+        </nav>
+
+        <!-- Botão de Destaque Desktop + Botão Mobile -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://wa.me/5534998238902?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20como%20anunciar%20com%20a%20VizproTV."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brandSky hover:bg-brandSkyGlow text-brandNavyDeep text-sm font-bold transition-all shadow-md shadow-brandSky/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Quero anunciar</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+
+          <!-- Botão Menu Mobile -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-white hover:bg-brandCobalt/60 border border-brandSky/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-brandSky"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Abrir menu de navegação"
+          >
+            <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+            <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-brandNavy border-b border-brandSky/20">
+      <div class="px-4 pt-3 pb-6 space-y-1.5">
+        <a href="#inicio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brandCobalt/60">Início</a>
+        <a href="#sobre" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brandCobalt/60">Sobre</a>
+        <a href="#midia-indoor" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brandCobalt/60">Mídia Indoor</a>
+        <a href="#videos" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brandCobalt/60">Vídeos</a>
+        <a href="#parceiros" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brandCobalt/60">Parceiros</a>
+        <a href="#contato" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-brandCobalt/60">Contato</a>
+        <div class="pt-3 px-1">
+          <a
+            href="https://wa.me/5534998238902?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20como%20anunciar%20com%20a%20VizproTV."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl bg-brandSky hover:bg-brandSkyGlow text-brandNavyDeep font-bold text-base transition-colors"
+          >
+            <span>Quero anunciar</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         1. HERO — PRIMEIRA IMPRESSÃO (COM FEIXE DE PROJEÇÃO DA IDENTIDADE)
+         ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-projection-beam bg-vizpro-grid pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-24 lg:pb-28 border-b border-brandSky/15">
+      <!-- Feixe luminoso sutil inspirado na identidade visual -->
+      <div class="pointer-events-none absolute inset-0 bg-projection-cone opacity-75" aria-hidden="true"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Coluna Editorial Esquerda -->
+          <div class="lg:col-span-6 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brandCobalt/60 border border-brandSky/30 text-xs sm:text-sm font-medium text-brandSkyGlow">
+              <span class="w-2 h-2 rounded-full bg-brandSky"></span>
+              <span>Sua marca, sempre visível • Araxá, MG</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-white leading-[1.1] tracking-tight">
+              Sua marca merece ser vista.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-xl">
+              Conectamos empresas ao público por meio de mídia indoor e produção de conteúdo audiovisual.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="https://wa.me/5534998238902?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20anunciar%20minha%20marca%20com%20a%20VizproTV."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-brandSky hover:bg-brandSkyGlow text-brandNavyDeep font-bold text-sm sm:text-base transition-all shadow-lg shadow-brandSky/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span>Anuncie com a VizproTV</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+
+              <a
+                href="#midia-indoor"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brandCobalt/55 hover:bg-brandCobaltLight/70 text-white border border-brandSky/30 font-semibold text-sm sm:text-base transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brandSky"
+              >
+                <span>Conheça nossas soluções</span>
+              </a>
+            </div>
+
+            <!-- Indicadores Institucionais Oficiais -->
+            <div class="pt-5 border-t border-brandSky/15 grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
+              <div>
+                <p class="text-brandSkyGlow/80 text-xs uppercase tracking-wider font-medium">Rede Atual</p>
+                <p class="text-white font-bold mt-0.5">7 pontos de exibição</p>
+              </div>
+              <div>
+                <p class="text-brandSkyGlow/80 text-xs uppercase tracking-wider font-medium">Localização</p>
+                <p class="text-white font-bold mt-0.5">Araxá, Minas Gerais</p>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <p class="text-brandSkyGlow/80 text-xs uppercase tracking-wider font-medium">Serviços</p>
+                <p class="text-white font-bold mt-0.5">Mídia Indoor &amp; Vídeos</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Visual Direita: Mockup Interativo de Tela Digital Indoor -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-brandNavy/90 border border-brandSky/25 p-4 sm:p-6 shadow-2xl shadow-brandNavyDeep/90">
+              
+              <!-- Barra superior do simulador -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-brandSky/15">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-brandSky"></span>
+                  <span class="text-xs font-semibold text-white">Exibição Demonstrativa • VizproTV</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-brandCobalt text-brandSkyGlow border border-brandSky/25">
+                  Araxá • MG
+                </span>
+              </div>
+
+              <!-- Moldura da Tela Digital Indoor -->
+              <div class="relative rounded-xl overflow-hidden bg-brandNavyDeep border-[6px] border-brandCobalt shadow-inner aspect-[16/10]">
+                <img
+                  id="demo-screen-img"
+                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+                  alt="Ambiente comercial com exibição de mídia indoor VizproTV"
+                  class="w-full h-full object-cover opacity-50 screen-fade"
+                />
+                
+                <!-- Sobreposição limpa simulando interface comercial na tela -->
+                <div class="absolute inset-0 bg-gradient-to-t from-brandNavyDeep via-brandNavyDeep/70 to-brandNavy/30 p-5 sm:p-7 flex flex-col justify-between">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="demo-screen-badge" class="inline-flex items-center px-3 py-1 rounded-md bg-brandSky text-brandNavyDeep text-xs font-bold">
+                      Lanchonetes
+                    </span>
+                    <span class="text-xs text-brandSkyGlow font-medium bg-brandNavyDeep/85 px-2.5 py-1 rounded-md border border-brandSky/25">
+                      Tela Digital Indoor
+                    </span>
+                  </div>
+
+                  <div id="demo-screen-content" class="screen-fade max-w-md space-y-1.5">
+                    <p class="text-xs uppercase tracking-wider text-brandSkyGlow font-semibold">Sua marca, sempre visível</p>
+                    <h2 id="demo-screen-title" class="font-display text-lg sm:text-2xl font-bold text-white leading-snug">
+                      Sua marca presente nos momentos de consumo e convivência.
+                    </h2>
+                    <p id="demo-screen-desc" class="text-xs sm:text-sm text-slate-200">
+                      Comunicação visual dinâmica exibida diretamente ao público em lanchonetes parceiras de Araxá.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Barra de progresso discreta -->
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-brandCobalt">
+                  <div id="demo-progress-bar" class="h-full bg-brandSky animate-screen-progress"></div>
+                </div>
+              </div>
+
+              <!-- Controles interativos para alternar os 4 ambientes atendidos -->
+              <div class="mt-4">
+                <p class="text-xs text-brandSkyGlow/90 mb-2.5">Alterne entre os 4 ambientes atendidos pela rede:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="Ambientes atendidos pela VizproTV">
+                  <button
+                    type="button"
+                    data-env="0"
+                    class="env-tab px-3 py-2.5 rounded-xl text-xs font-bold transition-all border text-center bg-brandSky text-brandNavyDeep border-brandSky"
+                    aria-selected="true"
+                  >
+                    Lanchonetes
+                  </button>
+                  <button
+                    type="button"
+                    data-env="1"
+                    class="env-tab px-3 py-2.5 rounded-xl text-xs font-semibold transition-all border text-center bg-brandCobalt/45 text-white border-brandSky/20 hover:bg-brandCobaltLight/65"
+                    aria-selected="false"
+                  >
+                    Barbearias
+                  </button>
+                  <button
+                    type="button"
+                    data-env="2"
+                    class="env-tab px-3 py-2.5 rounded-xl text-xs font-semibold transition-all border text-center bg-brandCobalt/45 text-white border-brandSky/20 hover:bg-brandCobaltLight/65"
+                    aria-selected="false"
+                  >
+                    Academias
+                  </button>
+                  <button
+                    type="button"
+                    data-env="3"
+                    class="env-tab px-3 py-2.5 rounded-xl text-xs font-semibold transition-all border text-center bg-brandCobalt/45 text-white border-brandSky/20 hover:bg-brandCobaltLight/65"
+                    aria-selected="false"
+                  >
+                    Farmácias
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. SOBRE A VIZPROTV
+         ===================================================================== -->
+    <section id="sobre" class="py-20 sm:py-24 bg-offWhite text-brandNavyDeep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start reveal">
+
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brandCobaltLight">
+              Sobre a VizproTV
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandNavyDeep leading-tight">
+              Solução regional de comunicação e publicidade digital em Araxá.
+            </h2>
+            <p class="text-sm font-semibold text-brandCobaltLight pt-1">
+              “Sua marca, sempre visível”
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed">
+              A <strong>VizproTV</strong> é uma empresa de mídia indoor e produção de vídeos de marketing com atuação em <strong>Araxá, Minas Gerais</strong>. Nosso compromisso é conectar empresas ao público por meio de uma comunicação visual moderna, clara e bem posicionada no cotidiano da cidade.
+            </p>
+            <p class="text-base text-slate-700 leading-relaxed">
+              Contamos atualmente com uma rede de <strong>7 pontos de exibição</strong> instalados em estabelecimentos comerciais de Araxá — lanchonetes, barbearias, academias e farmácias — além de oferecer produção audiovisual voltada à divulgação de empresas, produtos e serviços.
+            </p>
+
+            <!-- Pilares Institucionais Objetivos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-6 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125Z" />
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-brandNavyDeep text-base">Rede de 7 Pontos de Exibição</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Telas digitais instaladas em estabelecimentos comerciais selecionados em Araxá, MG.
+                </p>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-brandNavyDeep text-base">Produção de Vídeos de Marketing</h3>
+                <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  Conteúdo audiovisual desenvolvido para fortalecer a apresentação comercial das empresas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. MÍDIA INDOOR (SERVIÇO PRINCIPAL & 4 AMBIENTES ATENDIDOS)
+         ===================================================================== -->
+    <section id="midia-indoor" class="py-20 sm:py-24 bg-brandNavyDeep border-t border-brandSky/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabeçalho da Seção -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 reveal">
+          <div class="max-w-2xl space-y-3.5">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brandSky">
+              Mídia Indoor
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+              Publicidade em telas digitais dentro de ambientes comerciais.
+            </h2>
+            <p class="text-base text-slate-200 leading-relaxed">
+              Com a mídia indoor da VizproTV, empresas divulgam suas marcas, produtos e serviços em telas digitais instaladas em locais de circulação e espera do público em Araxá.
+            </p>
+          </div>
+
+          <div class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-brandCobalt/60 border border-brandSky/30 self-start lg:self-end">
+            <span class="w-2.5 h-2.5 rounded-full bg-brandSky"></span>
+            <span class="text-sm font-semibold text-white">Rede atual: 7 pontos de exibição em Araxá, MG</span>
+          </div>
+        </div>
+
+        <!-- Grade dos 4 Ambientes Atendidos -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+
+          <!-- Ambiente 1: Lanchonetes -->
+          <article class="group rounded-2xl bg-brandNavy border border-brandSky/20 hover:border-brandSky/50 transition-colors overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-brandNavyDeep">
+              <img
+                src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+                alt="Ambiente interno de lanchonete parceira"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-brandCobalt/80 border border-brandSky/25 text-brandSky flex items-center justify-center mb-3.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0L3 16.5m15-3.379a48.474 48.474 0 0 0-6-.371c-2.032 0-4.034.126-6 .371m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.169c0 .621-.504 1.125-1.125 1.125H4.125A1.125 1.125 0 0 1 3 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 0 1 6 13.12M12.265 3.11a.375.375 0 1 1-.53 0L12 2.845l.265.265Z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Lanchonetes</h3>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                  Exibição visual em ambientes de alimentação e convivência, acompanhando o público durante pedidos e refeições.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-brandSkyGlow pt-1 block">Ambiente integrante da rede</span>
+            </div>
+          </article>
+
+          <!-- Ambiente 2: Barbearias -->
+          <article class="group rounded-2xl bg-brandNavy border border-brandSky/20 hover:border-brandSky/50 transition-colors overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-brandNavyDeep">
+              <img
+                src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=800&q=80"
+                alt="Ambiente moderno de barbearia parceira"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-brandCobalt/80 border border-brandSky/25 text-brandSky flex items-center justify-center mb-3.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m7.848 8.25 1.536.887M7.848 8.25a3 3 0 1 1-5.196-3 3 3 0 0 1 5.196 3Zm1.536.887a2.165 2.165 0 0 1 1.083 1.839c.005.351.054.695.14 1.024M9.384 9.137l2.077 1.199M7.848 15.75l1.536-.887m-1.536.887a3 3 0 1 1-5.196 3 3 3 0 0 1 5.196-3Zm1.536-.887a2.165 2.165 0 0 0 1.083-1.838c.005-.352.054-.695.14-1.025m-1.223 2.863 2.077-1.199m0-3.328a4.323 4.323 0 0 1 2.068-1.379l5.325-1.628a4.5 4.5 0 0 1 2.48-.044l.803.215-7.794 4.5m-2.882-1.664A4.33 4.33 0 0 0 10.607 12m3.736 0 7.794 4.5-.802.215a4.5 4.5 0 0 1-2.48-.043l-5.326-1.629a4.324 4.324 0 0 1-2.068-1.379M14.343 12l-2.882 1.664" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Barbearias</h3>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                  Comunicação direta em espaços de atendimento e cuidado pessoal, com atenção natural durante a permanência no local.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-brandSkyGlow pt-1 block">Ambiente integrante da rede</span>
+            </div>
+          </article>
+
+          <!-- Ambiente 3: Academias -->
+          <article class="group rounded-2xl bg-brandNavy border border-brandSky/20 hover:border-brandSky/50 transition-colors overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-brandNavyDeep">
+              <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80"
+                alt="Espaço de treino em academia parceira"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-brandCobalt/80 border border-brandSky/25 text-brandSky flex items-center justify-center mb-3.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Academias</h3>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                  Presença recorrente em ambientes de atividade física, conectando marcas à rotina diária dos frequentadores.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-brandSkyGlow pt-1 block">Ambiente integrante da rede</span>
+            </div>
+          </article>
+
+          <!-- Ambiente 4: Farmácias -->
+          <article class="group rounded-2xl bg-brandNavy border border-brandSky/20 hover:border-brandSky/50 transition-colors overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-brandNavyDeep">
+              <img
+                src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
+                alt="Interior organizado de farmácia parceira"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="w-10 h-10 rounded-xl bg-brandCobalt/80 border border-brandSky/25 text-brandSky flex items-center justify-center mb-3.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-xl font-bold text-white">Farmácias</h3>
+                <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+                  Visibilidade em estabelecimentos essenciais do dia a dia, reforçando a lembrança de marca junto aos consumidores.
+                </p>
+              </div>
+              <span class="text-xs font-semibold text-brandSkyGlow pt-1 block">Ambiente integrante da rede</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Faixa informativa dos 7 pontos atuais -->
+        <div class="mt-10 p-6 sm:p-8 rounded-2xl bg-brandCobalt/50 border border-brandSky/25 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal">
+          <div class="space-y-1.5 max-w-2xl">
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white">
+              Veiculação nos 7 pontos de exibição em Araxá, Minas Gerais
+            </h3>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Sua empresa apresenta anúncios digitais em formato dinâmico nas telas instaladas nesses quatro segmentos comerciais, mantendo sua marca sempre visível.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/5534998238902?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20op%C3%A7%C3%B5es%20de%20an%C3%BAncio%20na%20rede%20de%20m%C3%ADdia%20indoor%20da%20VizproTV."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brandSky hover:bg-brandSkyGlow text-brandNavyDeep text-sm font-bold transition-colors shrink-0"
+          >
+            <span>Solicitar informações</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. PRODUÇÃO DE VÍDEOS DE MARKETING
+         ===================================================================== -->
+    <section id="videos" class="py-20 sm:py-24 bg-offWhite text-brandNavyDeep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
+
+          <!-- Enquadramento Audiovisual nas cores da marca -->
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div class="relative rounded-2xl overflow-hidden shadow-xl border border-brandCobalt/20 bg-brandNavyDeep aspect-[16/11]">
+              <img
+                src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=80"
+                alt="Produção audiovisual profissional para empresas"
+                loading="lazy"
+                class="w-full h-full object-cover opacity-85"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-brandNavyDeep/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-brandNavy/95 backdrop-blur-md text-white px-4 py-3 rounded-xl border border-brandSky/30">
+                <p class="text-xs font-bold text-brandSky">Conteúdo Audiovisual</p>
+                <p class="text-sm font-medium mt-0.5">Vídeos de marketing para empresas e campanhas</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conteúdo Institucional -->
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brandCobaltLight">
+              Produção de Vídeos
+            </span>
+
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandNavyDeep leading-tight">
+              Vídeos de marketing para apresentar sua empresa com profissionalismo.
+            </h2>
+
+            <p class="text-base text-slate-800 leading-relaxed">
+              Além da veiculação em telas digitais, a <strong>VizproTV</strong> realiza a produção de vídeos de marketing para empresas que desejam divulgar seus produtos, serviços e campanhas com clareza visual.
+            </p>
+
+            <p class="text-base text-slate-700 leading-relaxed">
+              Desenvolvemos conteúdo audiovisual pensado para atrair a atenção do público e comunicar os diferenciais do seu negócio de forma objetiva e alinhada à sua identidade.
+            </p>
+
+            <ul class="space-y-3 pt-1">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-brandCobalt text-brandSky flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span class="text-sm sm:text-base text-slate-800">Divulgação objetiva de produtos, ofertas e serviços</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-brandCobalt text-brandSky flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span class="text-sm sm:text-base text-slate-800">Vídeos comerciais alinhados à identidade da sua marca</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-brandCobalt text-brandSky flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span class="text-sm sm:text-base text-slate-800">Comunicação visual profissional para campanhas empresariais</span>
+              </li>
+            </ul>
+
+            <div class="pt-2">
+              <a
+                href="https://wa.me/5534998238902?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20sobre%20a%20produ%C3%A7%C3%A3o%20de%20v%C3%ADdeos%20de%20marketing%20com%20a%20VizproTV."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brandNavy hover:bg-brandCobalt text-white text-sm font-bold transition-colors shadow-sm"
+              >
+                <span>Solicitar produção de vídeo</span>
+                <svg class="w-4 h-4 text-brandSky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SEJA UM PARCEIRO (ESTABELECIMENTOS COMERCIAIS)
+         ===================================================================== -->
+    <section id="parceiros" class="py-20 sm:py-24 bg-brandNavy border-y border-brandSky/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-brandNavyDeep border border-brandSky/25 p-8 sm:p-12 lg:p-14 shadow-2xl reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <div class="lg:col-span-7 space-y-5">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-brandSky">
+                Seja um Parceiro
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-white leading-tight">
+                Seu estabelecimento pode fazer parte dessa rede.
+              </h2>
+              <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+                Estabelecimentos comerciais de Araxá podem integrar a rede de exibição da VizproTV. Modernize o ambiente do seu negócio com uma tela digital profissional e faça parte da nossa rede regional de mídia indoor.
+              </p>
+              <div class="flex flex-wrap gap-2.5 pt-1 text-xs font-semibold text-brandSkyGlow">
+                <span class="px-3 py-1.5 rounded-lg bg-brandCobalt/60 border border-brandSky/25">Lanchonetes</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brandCobalt/60 border border-brandSky/25">Barbearias</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brandCobalt/60 border border-brandSky/25">Academias</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brandCobalt/60 border border-brandSky/25">Farmácias</span>
+                <span class="px-3 py-1.5 rounded-lg bg-brandCobalt/60 border border-brandSky/25">Comércios em Araxá</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-end gap-4">
+              <div class="w-full lg:max-w-sm p-6 rounded-2xl bg-brandCobalt/45 border border-brandSky/25 space-y-4">
+                <p class="text-sm text-slate-200 leading-relaxed">
+                  Quer avaliar a instalação de um ponto de exibição da VizproTV no seu estabelecimento em Araxá?
+                </p>
+                <a
+                  href="https://wa.me/5534998238902?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20tornar%20meu%20estabelecimento%20um%20ponto%20parceiro%20da%20VizproTV."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-2 w-full px-6 py-3.5 rounded-xl bg-brandSky hover:bg-brandSkyGlow text-brandNavyDeep font-bold text-sm sm:text-base transition-colors shadow-lg shadow-brandSky/20"
+                >
+                  <span>Quero ser parceiro</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. POR QUE ANUNCIAR? (6 PILARES OFICIAIS)
+         ===================================================================== -->
+    <section id="por-que-anunciar" class="py-20 sm:py-24 bg-offWhite text-brandNavyDeep">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="max-w-2xl space-y-3.5 mb-14 reveal">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-brandCobaltLight">
+            Por que anunciar?
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandNavyDeep leading-tight">
+            Diferenciais de divulgar sua marca com a VizproTV.
+          </h2>
+          <p class="text-base text-slate-700 leading-relaxed">
+            Estruturamos uma comunicação visual alinhada à rotina comercial de Araxá para manter sua empresa em evidência.
+          </p>
+        </div>
+
+        <!-- Grade dos 6 Benefícios -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+
+          <!-- 1. Comunicação visual dinâmica -->
+          <div class="p-7 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-brandNavyDeep">Comunicação visual dinâmica</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Telas digitais valorizam mensagens em movimento, tornando a apresentação da sua marca mais atual e atrativa.
+            </p>
+          </div>
+
+          <!-- 2. Presença em ambientes comerciais -->
+          <div class="p-7 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-brandNavyDeep">Presença em ambientes comerciais</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Sua empresa marca presença em lanchonetes, barbearias, academias e farmácias frequentados diariamente.
+            </p>
+          </div>
+
+          <!-- 3. Divulgação de produtos e serviços -->
+          <div class="p-7 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 1 1 0-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 0 1-1.44-4.282m3.102.069a18.03 18.03 0 0 1-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 0 1 8.835 2.535M10.34 6.66a23.847 23.847 0 0 0 8.835-2.535m0 0A23.74 23.74 0 0 0 18.795 3m.38 1.125a23.91 23.91 0 0 1 1.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 0 0 1.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 0 1 0 3.46" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-brandNavyDeep">Divulgação de produtos e serviços</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Apresente lançamentos, diferenciais, condições especiais e novidades do seu negócio de forma clara ao público.
+            </p>
+          </div>
+
+          <!-- 4. Fortalecimento da marca -->
+          <div class="p-7 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-brandNavyDeep">Fortalecimento da marca</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A recorrência visual contribui para consolidar o nome e a identidade da sua empresa na memória dos consumidores.
+            </p>
+          </div>
+
+          <!-- 5. Conteúdo audiovisual profissional -->
+          <div class="p-7 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 0 1-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0 1 18 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-brandNavyDeep">Conteúdo audiovisual profissional</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Conte com o suporte da VizproTV na produção de vídeos de marketing que comunicam credibilidade e organização.
+            </p>
+          </div>
+
+          <!-- 6. Comunicação regional -->
+          <div class="p-7 rounded-2xl bg-white border border-brandCobalt/15 shadow-sm space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-brandNavyDeep">Comunicação regional</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Foco direto no mercado de Araxá, Minas Gerais, conectando negócios locais com o público da própria cidade.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. CHAMADA FINAL (CTA BANNER COM FEIXE DE LUZ DA IDENTIDADE)
+         ===================================================================== -->
+    <section class="py-16 sm:py-20 bg-brandNavyDeep border-t border-brandSky/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-b from-brandCobaltLight/45 via-brandNavy to-brandNavyDeep border border-brandSky/30 p-8 sm:p-12 lg:p-16 text-center max-w-5xl mx-auto space-y-6 reveal">
+          <p class="text-xs font-bold uppercase tracking-widest text-brandSkyGlow">
+            VizproTV • Sua marca, sempre visível
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            Vamos colocar sua marca em evidência?
+          </h2>
+          <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed">
+            Converse com a equipe da VizproTV e descubra como divulgar sua empresa em nossa rede de mídia indoor ou produzir vídeos de marketing para o seu negócio em Araxá.
+          </p>
+          <div class="pt-2">
+            <a
+              href="https://wa.me/5534998238902?text=Ol%C3%A1%2C%20equipe%20VizproTV%21%20Gostaria%20de%20conversar%20sobre%20as%20solu%C3%A7%C3%B5es%20para%20a%20minha%20marca."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-brandSky hover:bg-brandSkyGlow text-brandNavyDeep font-bold text-base transition-all shadow-lg shadow-brandSky/25"
+            >
+              <span>Fale com nossa equipe</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. CONTATO E CANAIS OFICIAIS
+         ===================================================================== -->
+    <section id="contato" class="py-20 sm:py-24 bg-offWhite text-brandNavyDeep border-t border-brandCobalt/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+
+          <!-- Coluna Esquerda: Canais Oficiais -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="space-y-3">
+              <span class="inline-block text-xs font-bold uppercase tracking-widest text-brandCobaltLight">
+                Contato
+              </span>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-brandNavyDeep leading-tight">
+                Canais oficiais de atendimento.
+              </h2>
+              <p class="text-base text-slate-700 leading-relaxed">
+                Entre em contato diretamente pelo WhatsApp, e-mail ou Instagram para solicitar informações sobre anúncios, produção de vídeos ou parceria de exibição.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <!-- WhatsApp -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-brandCobalt/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">WhatsApp</p>
+                    <p class="text-base font-bold text-brandNavyDeep">+55 34 99823-8902</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-copy="+55 34 99823-8902"
+                    class="copy-btn px-3 py-2 rounded-lg text-xs font-semibold text-brandNavyDeep bg-slate-100 hover:bg-slate-200 transition-colors"
+                    aria-label="Copiar número de WhatsApp"
+                  >
+                    Copiar
+                  </button>
+                  <a
+                    href="https://wa.me/5534998238902"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2 rounded-lg text-xs font-bold text-brandNavyDeep bg-brandSky hover:bg-brandSkyGlow transition-colors"
+                  >
+                    Abrir WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              <!-- E-mail -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-brandCobalt/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">E-mail</p>
+                    <p class="text-base font-bold text-brandNavyDeep break-all">vizprotv@gmail.com</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-copy="vizprotv@gmail.com"
+                    class="copy-btn px-3 py-2 rounded-lg text-xs font-semibold text-brandNavyDeep bg-slate-100 hover:bg-slate-200 transition-colors"
+                    aria-label="Copiar endereço de e-mail"
+                  >
+                    Copiar
+                  </button>
+                  <a
+                    href="mailto:vizprotv@gmail.com"
+                    class="px-4 py-2 rounded-lg text-xs font-semibold text-white bg-brandNavy hover:bg-brandCobalt transition-colors"
+                  >
+                    Enviar E-mail
+                  </a>
+                </div>
+              </div>
+
+              <!-- Instagram -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-brandCobalt/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect width="18" height="18" x="3" y="3" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Instagram</p>
+                    <p class="text-base font-bold text-brandNavyDeep">@vizprotvindoor</p>
+                  </div>
+                </div>
+                <a
+                  href="https://www.instagram.com/vizprotvindoor/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-lg text-xs font-semibold text-brandNavyDeep bg-slate-100 hover:bg-slate-200 transition-colors text-center"
+                >
+                  Acessar Perfil
+                </a>
+              </div>
+
+              <!-- Localização -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-brandCobalt/15 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-brandNavy text-brandSky flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Localização</p>
+                  <p class="text-base font-bold text-brandNavyDeep">Araxá, Minas Gerais, Brasil</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Gerador Rápido de Mensagem para WhatsApp -->
+          <div class="lg:col-span-6">
+            <div class="p-6 sm:p-8 lg:p-9 rounded-3xl bg-white border border-brandCobalt/15 shadow-sm space-y-6">
+              <div class="space-y-2">
+                <h3 class="font-display text-2xl font-bold text-brandNavyDeep">
+                  Inicie um atendimento rápido
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Selecione o objetivo do seu contato para abrir a conversa diretamente no WhatsApp oficial da VizproTV.
+                </p>
+              </div>
+
+              <form id="whatsapp-builder-form" class="space-y-5">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    Como podemos ajudar?
+                  </label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="contactType" value="anunciar" class="peer sr-only" checked />
+                      <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brandCobaltLight peer-checked:bg-brandCobaltLight/10 peer-checked:text-brandNavyDeep text-slate-700 text-xs font-bold text-center transition-all">
+                        Quero anunciar minha empresa
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="contactType" value="parceiro" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brandCobaltLight peer-checked:bg-brandCobaltLight/10 peer-checked:text-brandNavyDeep text-slate-700 text-xs font-bold text-center transition-all">
+                        Quero ser um ponto parceiro
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="contactType" value="video" class="peer sr-only" />
+                      <div class="p-3 rounded-xl border border-slate-200 peer-checked:border-brandCobaltLight peer-checked:bg-brandCobaltLight/10 peer-checked:text-brandNavyDeep text-slate-700 text-xs font-bold text-center transition-all">
+                        Produção de vídeo de marketing
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="company-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    Nome da empresa ou estabelecimento (opcional)
+                  </label>
+                  <input
+                    id="company-name"
+                    type="text"
+                    placeholder="Ex.: Sua Empresa Ltda"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-brandNavyDeep placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandCobaltLight focus:border-brandCobaltLight"
+                  />
+                </div>
+
+                <div>
+                  <label for="custom-note" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                    Mensagem adicional (opcional)
+                  </label>
+                  <textarea
+                    id="custom-note"
+                    rows="3"
+                    placeholder="Descreva brevemente o que você procura..."
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-brandNavyDeep placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-brandCobaltLight focus:border-brandCobaltLight resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="flex items-center justify-center gap-2.5 w-full px-6 py-3.5 rounded-xl bg-brandNavy hover:bg-brandCobalt text-white font-bold text-sm sm:text-base transition-colors shadow-sm"
+                >
+                  <span>Continuar no WhatsApp</span>
+                  <svg class="w-4 h-4 text-brandSky" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER INSTITUCIONAL
+       ===================================================================== -->
+  <footer class="bg-brandNavyDeep text-slate-200 border-t border-brandSky/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-brandSky/15">
+
+        <!-- Coluna 1: Logo Oficial e Descrição -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Para substituir pelo arquivo PNG/SVG oficial no servidor, basta trocar o atributo src abaixo -->
+          <a href="#inicio" class="inline-flex items-center focus:outline-none rounded-full" aria-label="VizproTV — Sua marca, sempre visível">
+            <div class="relative flex items-center h-20 w-20 aspect-square">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'%3E%3Cdefs%3E%3CradialGradient id='bgGrad' cx='45%25' cy='25%25' r='78%25'%3E%3Cstop offset='0%25' stop-color='%23165499'/%3E%3Cstop offset='58%25' stop-color='%230C3366'/%3E%3Cstop offset='100%25' stop-color='%23061D3D'/%3E%3C/radialGradient%3E%3ClinearGradient id='wideBeam' x1='0.5' y1='0' x2='0.5' y2='1'%3E%3Cstop offset='0%25' stop-color='%238CD3FA' stop-opacity='0.34'/%3E%3Cstop offset='100%25' stop-color='%2349B3F2' stop-opacity='0.06'/%3E%3C/linearGradient%3E%3ClinearGradient id='centerBeam' x1='0.5' y1='0' x2='0.5' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF' stop-opacity='0.55'/%3E%3Cstop offset='65%25' stop-color='%23BCE6FD' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%236EC4F8' stop-opacity='0.08'/%3E%3C/linearGradient%3E%3ClinearGradient id='frameGrad' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23B8E5FE'/%3E%3Cstop offset='50%25' stop-color='%235EBDF7'/%3E%3Cstop offset='100%25' stop-color='%233CA5EC'/%3E%3C/linearGradient%3E%3CclipPath id='circleClip'%3E%3Ccircle cx='200' cy='200' r='198'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23circleClip)'%3E%3Ccircle cx='200' cy='200' r='200' fill='url(%23bgGrad)'/%3E%3Cpolygon points='45,0 355,0 238,162 162,162' fill='url(%23wideBeam)'/%3E%3Cpolygon points='142,0 258,0 226,162 174,162' fill='url(%23centerBeam)'/%3E%3Crect x='158' y='132' width='84' height='84' rx='16' fill='url(%23frameGrad)'/%3E%3Crect x='172' y='146' width='56' height='56' rx='9' fill='%230B3263'/%3E%3Cpolygon points='172,146 228,146 200,174' fill='%2378C9F9' opacity='0.88'/%3E%3Crect x='179' y='153' width='42' height='42' rx='6' fill='none' stroke='%2359B9F5' stroke-width='2.5' opacity='0.65'/%3E%3Ctext x='200' y='262' text-anchor='middle' fill='%23FFFFFF' font-family='Plus Jakarta Sans, Inter, Arial, sans-serif' font-weight='800' font-size='44' letter-spacing='-0.8'%3EVizproTV%3C/text%3E%3Ctext x='200' y='289' text-anchor='middle' fill='%23F1F8FE' font-family='Inter, Arial, sans-serif' font-weight='500' font-size='15.5' letter-spacing='0.1'%3ESua marca, sempre vis%C3%ADvel%3C/text%3E%3C/g%3E%3C/svg%3E"
+                alt="VizproTV — Sua marca, sempre visível"
+                class="h-full w-full object-contain"
+              />
+            </div>
+          </a>
+
+          <p class="text-sm text-slate-300 leading-relaxed max-w-sm">
+            VizproTV — Sua marca, sempre visível. Empresa de mídia indoor em 7 pontos de exibição e produção de vídeos de marketing em Araxá, Minas Gerais.
+          </p>
+        </div>
+
+        <!-- Coluna 2: Navegação -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-brandSky">Navegação</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio" class="text-slate-300 hover:text-white transition-colors">Início</a></li>
+            <li><a href="#sobre" class="text-slate-300 hover:text-white transition-colors">Sobre</a></li>
+            <li><a href="#midia-indoor" class="text-slate-300 hover:text-white transition-colors">Mídia Indoor</a></li>
+            <li><a href="#videos" class="text-slate-300 hover:text-white transition-colors">Vídeos</a></li>
+            <li><a href="#parceiros" class="text-slate-300 hover:text-white transition-colors">Parceiros</a></li>
+            <li><a href="#contato" class="text-slate-300 hover:text-white transition-colors">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Contato e Redes Sociais -->
+        <div class="lg:col-span-4 space-y-3">
+          <h4 class="font-display text-sm font-bold uppercase tracking-wider text-brandSky">Contato &amp; Redes</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="https://wa.me/5534998238902" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors">
+                WhatsApp: +55 34 99823-8902
+              </a>
+            </li>
+            <li>
+              <a href="mailto:vizprotv@gmail.com" class="text-slate-300 hover:text-white transition-colors">
+                E-mail: vizprotv@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/vizprotvindoor/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white transition-colors">
+                Instagram: @vizprotvindoor
+              </a>
+            </li>
+            <li class="text-slate-300">
+              Localização: Araxá, MG
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="current-year"></span> VizproTV — Sua marca, sempre visível. Todos os direitos reservados.</p>
+        <p>Araxá, Minas Gerais • Brasil</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notificação Toast discreta para feedback de cópia -->
+  <div
+    id="copy-toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-brandNavy text-white text-xs font-semibold border border-brandSky/40 shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Copiado para a área de transferência!
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERATIVIDADE, MENU MOBILE, SIMULADOR HERO E WHATSAPP
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Ano atual no rodapé
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Controle do Menu Mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceClose ? false : !isOpen;
+
+        mobileMenu.classList.toggle('hidden', !shouldOpen);
+        iconOpen.classList.toggle('hidden', shouldOpen);
+        iconClose.classList.toggle('hidden', !shouldOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+      }
+
+      // 3. Simulador Demonstrativo dos 4 Ambientes no Hero
+      const environments = [
+        {
+          badge: 'Lanchonetes',
+          title: 'Sua marca presente nos momentos de consumo e convivência.',
+          desc: 'Comunicação visual dinâmica exibida diretamente ao público em lanchonetes parceiras de Araxá.',
+          img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          badge: 'Barbearias',
+          title: 'Visibilidade em ambientes de atenção e atendimento personalizado.',
+          desc: 'Telas digitais integradas ao espaço das barbearias, destacando produtos e serviços regionais.',
+          img: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          badge: 'Academias',
+          title: 'Conexão diária com quem mantém uma rotina ativa.',
+          desc: 'Presença visual constante em academias de Araxá com campanhas em vídeo de alto impacto.',
+          img: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80'
+        },
+        {
+          badge: 'Farmácias',
+          title: 'Sua empresa vista em pontos essenciais do dia a dia.',
+          desc: 'Fortalecimento de marca em farmácias com comunicação limpa, objetiva e regional.',
+          img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1000&q=80'
+        }
+      ];
+
+      const envTabs = document.querySelectorAll('.env-tab');
+      const screenImg = document.getElementById('demo-screen-img');
+      const screenBadge = document.getElementById('demo-screen-badge');
+      const screenTitle = document.getElementById('demo-screen-title');
+      const screenDesc = document.getElementById('demo-screen-desc');
+      const screenContent = document.getElementById('demo-screen-content');
+      const progressBar = document.getElementById('demo-progress-bar');
+
+      let currentEnvIndex = 0;
+      let autoplayTimer = null;
+
+      function setEnvironment(index) {
+        const item = environments[index];
+        if (!item) return;
+        currentEnvIndex = index;
+
+        envTabs.forEach((btn, idx) => {
+          const active = idx === index;
+          btn.setAttribute('aria-selected', String(active));
+          if (active) {
+            btn.className = 'env-tab px-3 py-2.5 rounded-xl text-xs font-bold transition-all border text-center bg-brandSky text-brandNavyDeep border-brandSky';
+          } else {
+            btn.className = 'env-tab px-3 py-2.5 rounded-xl text-xs font-semibold transition-all border text-center bg-brandCobalt/45 text-white border-brandSky/20 hover:bg-brandCobaltLight/65';
+          }
+        });
+
+        screenContent.style.opacity = '0.25';
+        screenImg.style.opacity = '0.2';
+
+        setTimeout(() => {
+          screenImg.src = item.img;
+          screenBadge.textContent = item.badge;
+          screenTitle.textContent = item.title;
+          screenDesc.textContent = item.desc;
+          screenContent.style.opacity = '1';
+          screenImg.style.opacity = '0.5';
+        }, 180);
+
+        if (progressBar) {
+          progressBar.classList.remove('animate-screen-progress');
+          void progressBar.offsetWidth;
+          progressBar.classList.add('animate-screen-progress');
+        }
+      }
+
+      function startAutoplay() {
+        clearInterval(autoplayTimer);
+        autoplayTimer = setInterval(() => {
+          const nextIndex = (currentEnvIndex + 1) % environments.length;
+          setEnvironment(nextIndex);
+        }, 6000);
+      }
+
+      envTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const index = Number(tab.getAttribute('data-env'));
+          setEnvironment(index);
+          startAutoplay();
+        });
+      });
+
+      startAutoplay();
+
+      // 4. Animações discretas ao rolar a página (IntersectionObserver)
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 5. Botões de copiar contato (compatível com iframes)
+      const copyButtons = document.querySelectorAll('.copy-btn');
+      const copyToast = document.getElementById('copy-toast');
+      let toastTimeout = null;
+
+      function showToast(message) {
+        if (!copyToast) return;
+        copyToast.textContent = message;
+        copyToast.classList.remove('opacity-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          copyToast.classList.add('opacity-0');
+        }, 2500);
+      }
+
+      copyButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const textToCopy = btn.getAttribute('data-copy');
+          if (!textToCopy) return;
+
+          const tempInput = document.createElement('textarea');
+          tempInput.value = textToCopy;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'absolute';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+
+          try {
+            document.execCommand('copy');
+            showToast(`Copiado: ${textToCopy}`);
+          } catch (err) {
+            showToast('Não foi possível copiar automaticamente.');
+          } finally {
+            document.body.removeChild(tempInput);
+          }
+        });
+      });
+
+      // 6. Gerador dinâmico de mensagem para WhatsApp
+      const whatsappForm = document.getElementById('whatsapp-builder-form');
+      if (whatsappForm) {
+        whatsappForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const selectedType = whatsappForm.querySelector('input[name="contactType"]:checked')?.value || 'anunciar';
+          const company = document.getElementById('company-name')?.value.trim();
+          const note = document.getElementById('custom-note')?.value.trim();
+
+          let intro = 'Olá, equipe VizproTV!';
+          if (selectedType === 'anunciar') {
+            intro += ' Tenho interesse em anunciar minha empresa na rede de mídia indoor.';
+          } else if (selectedType === 'parceiro') {
+            intro += ' Tenho interesse em tornar meu estabelecimento um ponto parceiro da VizproTV.';
+          } else if (selectedType === 'video') {
+            intro += ' Gostaria de solicitar informações sobre produção de vídeos de marketing.';
+          }
+
+          if (company) {
+            intro += ` Empresa/Estabelecimento: ${company}.`;
+          }
+          if (note) {
+            intro += ` Observação: ${note}`;
+          }
+
+          const whatsappUrl = `https://wa.me/5534998238902?text=${encodeURIComponent(intro)}`;
+          window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
